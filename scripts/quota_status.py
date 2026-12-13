@@ -22,12 +22,12 @@ TAG_STATE = STATE.with_name("tag-latest.json")
 KEY_FILE = Path.home() / ".config/botmux-quota/deepseek-api-key"
 OPENCLASH_SSH_HOST = os.environ.get("OPENCLASH_SSH_HOST")
 
-# Optional image keys uploaded by the sending Feishu application.
+# Optional app-uploaded portraits, sized to leave room for text on narrow cards.
 PORTRAITS = {
-    "ChatGPT": (os.environ.get("FEISHU_CODEX_IMAGE_KEY"), "116px 112px"),
-    "Gemini": (os.environ.get("FEISHU_GEMINI_IMAGE_KEY"), "116px 100px"),
-    "Grok": (os.environ.get("FEISHU_GROK_IMAGE_KEY"), "100px 100px"),
-    "DeepSeek": (os.environ.get("FEISHU_DEEPSEEK_IMAGE_KEY"), "100px 96px"),
+    "ChatGPT": (os.environ.get("FEISHU_CODEX_IMAGE_KEY"), "72px 70px"),
+    "Gemini": (os.environ.get("FEISHU_GEMINI_IMAGE_KEY"), "72px 62px"),
+    "Grok": (os.environ.get("FEISHU_GROK_IMAGE_KEY"), "72px 72px"),
+    "DeepSeek": (os.environ.get("FEISHU_DEEPSEEK_IMAGE_KEY"), "72px 69px"),
 }
 
 
@@ -695,43 +695,20 @@ def card_percentage_change(current, old, reset_changed=False):
 
 
 def card_block(label, value, change, detail, note, background, accent, primary=False, *,
-               extra_rows=(), row_labels=(), footer=(), inline_note=False, portrait=None):
+               extra_rows=(), row_labels=(), footer=(), portrait=None):
     elements = [
         {"tag": "markdown", "content": f"**<font color='{accent}'>{label}</font>**",
          "text_size": "normal"},
     ]
     for row_index, (value, change, detail, note) in enumerate(((value, change, detail, note), *extra_rows)):
-        detail_line = detail or ""
-        if note:
-            detail_line += (" · " if detail_line else "") + f"<font color='grey-600'>{note}</font>"
-        if inline_note and detail_line:
-            change = " · ".join(filter(None, (change, detail_line)))
-            detail_line = ""
         value_text = f"**<font color='{accent}'>{value}</font>**"
         text_size = "heading-2" if primary and row_index == 0 else "heading-3"
-        value_row = {
-            "tag": "column_set", "flex_mode": "none", "horizontal_spacing": "8px",
-            "columns": [
-                {"tag": "column", "width": "auto", "vertical_align": "bottom", "elements": [
-                {"tag": "markdown", "content": value_text, "text_size": text_size},
-                ]},
-            ],
-        }
         if row_labels:
-            value_row["columns"][0]["elements"][0]["text_size"] = "heading-4"
-            value_row["columns"].insert(0, {
-                "tag": "column", "width": "auto", "vertical_align": "bottom", "elements": [
-                    {"tag": "markdown", "content": row_labels[row_index], "text_size": "normal"},
-                ],
-            })
-        if change:
-            value_row["columns"].append({
-                "tag": "column", "width": "weighted", "weight": 1,
-                "vertical_align": "bottom", "elements": [
-                    {"tag": "markdown", "content": change, "text_size": "notation"},
-                ],
-            })
-        elements.append(value_row)
+            value_text = f"{row_labels[row_index]} {value_text}"
+            text_size = "heading-4"
+        elements.append({"tag": "markdown", "content": value_text, "text_size": text_size})
+        note_text = f"<font color='grey-600'>{note}</font>" if note else None
+        detail_line = " · ".join(filter(None, (change, detail, note_text)))
         if detail_line:
             elements.append({"tag": "markdown", "content": detail_line,
                              "text_size": "notation"})
@@ -753,7 +730,7 @@ def card_block(label, value, change, detail, note, background, accent, primary=F
             }],
         })
     return {"tag": "column_set", "flex_mode": "none", "background_style": background,
-            "columns": columns}
+            "horizontal_spacing": "4px", "columns": columns}
 
 
 def build_card(codex, gemini, deepseek, grok, tag, previous):
@@ -770,7 +747,7 @@ def build_card(codex, gemini, deepseek, grok, tag, previous):
         blocks.append(card_block(
             f"Codex · {codex.get('plan') or '订阅'}", f"{main['remaining']:g}%",
             delta, None, reset_time(main["resets_at"], compact=True), "blue-50", "blue-700", True,
-            footer=codex_details(codex), inline_note=True, portrait="ChatGPT",
+            footer=codex_details(codex), portrait="ChatGPT",
         ))
     if isinstance(gemini, str):
         blocks.append(card_block("Gemini 模型额度", "查询失败", None, "Antigravity CLI 暂不可读", gemini,
@@ -789,7 +766,7 @@ def build_card(codex, gemini, deepseek, grok, tag, previous):
         blocks.append(card_block(
             "Gemini · Antigravity", *rows[0], "cus-gemini-ochre", "yellow-900",
             extra_rows=rows[1:], row_labels=[window["name"] for window in windows],
-            inline_note=True, portrait="Gemini",
+            portrait="Gemini",
         ))
     if isinstance(grok, str):
         blocks.append(card_block("Grok 订阅", "查询失败", None, "当前无法读取", grok,
