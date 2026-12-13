@@ -1,0 +1,47 @@
+{
+  "demo": true,
+  "checked_at": "2030-04-25T10:30:00+08:00",
+  "display_timezone": "Asia/Shanghai",
+  "agents": [
+    {
+      "label": "Agent A",
+      "account_alias": "演示账户 A",
+      "meter_kind": "subscription_quota",
+      "avatar": {"initials": "A"},
+      "status": "fresh",
+      "observed_at": "2030-04-25T10:30:00+08:00",
+      "windows": [
+        {"bucket_id": "a-5h", "label": "5 小时窗口", "remaining": 64, "unit": "%", "resets_at": "2030-04-25T14:00:00+08:00"},
+        {"bucket_id": "a-week", "label": "每周窗口", "remaining": 18, "unit": "%", "resets_at": "2030-04-27T09:00:00+08:00"}
+      ],
+      "reset_credits": {"available_count": 2, "next_expires_at": "2030-05-10T18:00:00+08:00"},
+      "subscription_expires_at": "2030-06-01T00:00:00+08:00"
+    },
+    {
+      "label": "Agent B",
+      "account_alias": "演示账户 B",
+      "meter_kind": "model_quota",
+      "avatar": {"initials": "B"},
+      "status": "stale",
+      "observed_at": "2030-04-25T09:45:00+08:00",
+      "windows": [
+        {"bucket_id": "b-shared-week", "label": "模型共享周窗口", "remaining": 42, "unit": "%", "resets_at": null}
+      ],
+      "reset_credits": null,
+      "subscription_expires_at": null
+    },
+    {
+      "label": "Agent C",
+      "account_alias": "演示账户 C",
+      "meter_kind": "api_balance",
+      "avatar": {"initials": "C"},
+      "status": "fresh",
+      "observed_at": "2030-04-25T10:29:00+08:00",
+      "windows": [
+        {"bucket_id": "c-wallet", "label": "API 钱包", "remaining": 0, "unit": "CNY", "resets_at": null}
+      ],
+      "reset_credits": null,
+      "subscription_expires_at": null
+    }
+  ]
+}

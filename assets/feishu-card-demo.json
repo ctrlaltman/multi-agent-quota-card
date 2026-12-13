@@ -1,0 +1,18 @@
+{
+  "schema": "2.0",
+  "header": {
+    "template": "blue",
+    "title": {"tag": "plain_text", "content": "多 Agent 额度"},
+    "subtitle": {"tag": "plain_text", "content": "演示数据 · 2030-04-25 10:30 UTC+8"}
+  },
+  "body": {
+    "direction": "vertical",
+    "elements": [
+      {"tag": "markdown", "content": "**〔A〕Agent A · 订阅额度**\n5 小时窗口剩余 **64%** · 4 月 25 日 14:00 重置\n每周窗口剩余 **18%** · 4 月 27 日 09:00 重置\n重置卡 **2 张** · 最近一张卡到期 5 月 10 日 18:00\n订阅到期 6 月 1 日 00:00"},
+      {"tag": "hr"},
+      {"tag": "markdown", "content": "**〔B〕Agent B · 模型额度**\n共享周窗口剩余 **42%** · 旧数据\n上次成功读取 4 月 25 日 09:45 · 重置时间未知"},
+      {"tag": "hr"},
+      {"tag": "markdown", "content": "**〔C〕Agent C · API 钱包**\n余额 **0.00 CNY** · 已读取"}
+    ]
+  }
+}
