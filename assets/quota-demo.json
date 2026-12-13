@@ -2,6 +2,15 @@
   "demo": true,
   "checked_at": "2030-04-25T10:30:00+08:00",
   "display_timezone": "Asia/Shanghai",
+  "routing": {
+    "role": "项目主控（演示）",
+    "primary_engine": "Gemini",
+    "backup_engine": "Codex",
+    "active_engine": "Codex",
+    "state": "backup_active",
+    "reason": "primary_quota_exhausted",
+    "switched_at": "2030-04-25T10:20:00+08:00"
+  },
   "agents": [
     {
       "label": "Agent A",

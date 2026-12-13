@@ -8,6 +8,8 @@
   "body": {
     "direction": "vertical",
     "elements": [
+      {"tag": "markdown", "content": "**项目主控（演示）**\n当前由 **Codex** 执行 · Gemini 额度耗尽\n4 月 25 日 10:20 已切换"},
+      {"tag": "hr"},
       {"tag": "markdown", "content": "**〔A〕Agent A · 订阅额度**\n5 小时窗口剩余 **64%** · 4 月 25 日 14:00 重置\n每周窗口剩余 **18%** · 4 月 27 日 09:00 重置\n重置卡 **2 张** · 最近一张卡到期 5 月 10 日 18:00\n订阅到期 6 月 1 日 00:00"},
       {"tag": "hr"},
       {"tag": "markdown", "content": "**〔B〕Agent B · 模型额度**\n共享周窗口剩余 **42%** · 旧数据\n上次成功读取 4 月 25 日 09:45 · 重置时间未知"},
