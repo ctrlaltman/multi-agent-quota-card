@@ -695,7 +695,7 @@ def card_percentage_change(current, old, reset_changed=False):
 
 
 def card_block(label, value, change, detail, note, background, accent, primary=False, *,
-               extra_rows=(), row_labels=(), footer=(), portrait=None):
+               extra_rows=(), row_labels=(), footer=(), portrait=None, wrap_details=False):
     elements = [
         {"tag": "markdown", "content": f"**<font color='{accent}'>{label}</font>**",
          "text_size": "normal"},
@@ -706,12 +706,23 @@ def card_block(label, value, change, detail, note, background, accent, primary=F
         if row_labels:
             value_text = f"{row_labels[row_index]} {value_text}"
             text_size = "heading-4"
-        elements.append({"tag": "markdown", "content": value_text, "text_size": text_size})
+        value_element = {"tag": "markdown", "content": value_text, "text_size": text_size}
         note_text = f"<font color='grey-600'>{note}</font>" if note else None
         detail_line = " · ".join(filter(None, (change, detail, note_text)))
         if detail_line:
-            elements.append({"tag": "markdown", "content": detail_line,
-                             "text_size": "notation"})
+            detail_element = {"tag": "markdown", "content": detail_line, "text_size": "notation"}
+            if wrap_details:
+                elements.append({
+                    "tag": "column_set", "flex_mode": "flow", "horizontal_spacing": "8px",
+                    "columns": [
+                        {"tag": "column", "vertical_align": "center", "elements": [element]}
+                        for element in (value_element, detail_element)
+                    ],
+                })
+                continue
+            elements.extend((value_element, detail_element))
+        else:
+            elements.append(value_element)
     elements.extend({"tag": "markdown", "content": line, "text_size": "normal"} for line in footer)
     columns = [{
         "tag": "column", "width": "weighted", "weight": 1,
@@ -747,7 +758,7 @@ def build_card(codex, gemini, deepseek, grok, tag, previous):
         blocks.append(card_block(
             f"Codex · {codex.get('plan') or '订阅'}", f"{main['remaining']:g}%",
             delta, None, reset_time(main["resets_at"], compact=True), "blue-50", "blue-700", True,
-            footer=codex_details(codex), portrait="ChatGPT",
+            footer=codex_details(codex), portrait="ChatGPT", wrap_details=True,
         ))
     if isinstance(gemini, str):
         blocks.append(card_block("Gemini 模型额度", "查询失败", None, "Antigravity CLI 暂不可读", gemini,
@@ -766,7 +777,7 @@ def build_card(codex, gemini, deepseek, grok, tag, previous):
         blocks.append(card_block(
             "Gemini · Antigravity", *rows[0], "cus-gemini-ochre", "yellow-900",
             extra_rows=rows[1:], row_labels=[window["name"] for window in windows],
-            portrait="Gemini",
+            portrait="Gemini", wrap_details=True,
         ))
     if isinstance(grok, str):
         blocks.append(card_block("Grok 订阅", "查询失败", None, "当前无法读取", grok,
